@@ -1,0 +1,152 @@
+/*
+ * Rijkshuisstijl Community – Design Tokens
+ * Template: "Mijn Omgeving"
+ * 3-Layer Architecture: Primitive → Semantic → Component
+ */
+
+.rhc-theme {
+  /* ============================================================
+     LAYER 1 — PRIMITIVE TOKENS
+     ============================================================ */
+
+  --rhc-blue-900: #0e2f52;
+  --rhc-blue-800: #154273;
+  --rhc-blue-700: #01689b;
+  --rhc-blue-600: #2a6ead;
+  --rhc-blue-200: #cce0f1;
+  --rhc-blue-100: #e5eef7;
+  --rhc-blue-50: #f0f5fb;
+
+  --rhc-green-700: #39870c;
+  --rhc-green-100: #eaf5ea;
+  --rhc-orange-700: #e17000;
+  --rhc-orange-100: #fef6ee;
+  --rhc-red-700: #d52b1e;
+  --rhc-red-100: #fdf2f1;
+  --rhc-purple-900: #42145f;
+  --rhc-magenta-700: #a90061;
+  --rhc-yellow-500: #ffb612;
+
+  --rhc-white: #ffffff;
+  --rhc-gray-50: #fafafa;
+  --rhc-gray-100: #f3f3f3;
+  --rhc-gray-200: #e8e8e8;
+  --rhc-gray-300: #cccccc;
+  --rhc-gray-400: #b4b4b4;
+  --rhc-gray-500: #696969;
+  --rhc-gray-700: #4a4a4a;
+  --rhc-gray-900: #1a1a1a;
+
+  --rhc-font-sans:
+    "RO Sans", "Source Sans 3", "RijksoverheidSansWebText", Calibri, sans-serif;
+
+  --rhc-text-xs: 0.75rem;
+  --rhc-text-sm: 0.875rem;
+  --rhc-text-base: clamp(0.875rem, 0.5vw + 0.75rem, 1rem);
+  --rhc-text-lg: clamp(1rem, 0.5vw + 0.875rem, 1.125rem);
+  --rhc-text-xl: clamp(1.125rem, 0.75vw + 0.875rem, 1.25rem);
+  --rhc-text-2xl: clamp(1.25rem, 1vw + 0.875rem, 1.5rem);
+  --rhc-text-3xl: clamp(1.5rem, 1.5vw + 1rem, 1.875rem);
+
+  --rhc-leading-headline: 1.15;
+  --rhc-leading-tight: 1.25;
+  --rhc-leading-normal: 1.5;
+  --rhc-leading-relaxed: 1.625;
+
+  --rhc-tracking-tight: -0.01em;
+  --rhc-tracking-normal: 0;
+  --rhc-tracking-caps: 0.08em;
+
+  --rhc-space-1: 0.25rem;
+  --rhc-space-2: 0.5rem;
+  --rhc-space-3: 0.75rem;
+  --rhc-space-4: 1rem;
+  --rhc-space-5: 1.25rem;
+  --rhc-space-6: 1.5rem;
+  --rhc-space-8: 2rem;
+  --rhc-space-10: 2.5rem;
+  --rhc-space-12: 3rem;
+
+  --rhc-space-section: clamp(1.5rem, 4vw, 3rem);
+  --rhc-space-card: clamp(1rem, 3vw, 1.5rem);
+
+  --rhc-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
+  --rhc-shadow-md: 0 4px 8px -2px rgba(0, 0, 0, 0.08);
+  --rhc-shadow-lg: 0 10px 20px -4px rgba(0, 0, 0, 0.12);
+
+  --rhc-radius-none: 0;
+  --rhc-radius-sm: 3px;
+  --rhc-radius-full: 9999px;
+
+  /* ============================================================
+     LAYER 2 — SEMANTIC TOKENS
+     ============================================================ */
+
+  --color-text: var(--rhc-gray-900);
+  --color-text-secondary: var(--rhc-gray-500);
+  --color-text-inverse: var(--rhc-white);
+  --color-text-brand: var(--rhc-blue-800);
+  --color-text-link: var(--rhc-blue-700);
+  --color-text-link-hover: var(--rhc-blue-800);
+
+  --color-surface: var(--rhc-white);
+  --color-surface-secondary: var(--rhc-gray-100);
+  --color-surface-tinted: var(--rhc-blue-50);
+  --color-surface-canvas: var(--rhc-gray-100);
+  --color-surface-chat: var(--rhc-blue-50);
+
+  --color-border: var(--rhc-gray-300);
+  --color-border-subtle: var(--rhc-gray-200);
+  --color-border-focus: var(--rhc-blue-700);
+  --color-focus-ring: var(--rhc-blue-700);
+  --focus-outline-width: 3px;
+  --focus-outline-offset: 2px;
+
+  --color-feedback-info-bg: #eef5fa;
+  --color-feedback-info-border: var(--rhc-blue-700);
+  --color-feedback-warning-bg: var(--rhc-orange-100);
+  --color-feedback-warning-border: var(--rhc-orange-700);
+  --color-feedback-error-bg: var(--rhc-red-100);
+  --color-feedback-error-border: var(--rhc-red-700);
+  --color-feedback-success-bg: var(--rhc-green-100);
+  --color-feedback-success-border: var(--rhc-green-700);
+
+  /* ============================================================
+     LAYER 3 — COMPONENT TOKENS
+     ============================================================ */
+
+  --heading-color: var(--color-text-brand);
+  --heading-1-size: var(--rhc-text-3xl);
+  --heading-2-size: var(--rhc-text-2xl);
+  --heading-3-size: var(--rhc-text-lg);
+
+  --button-min-height: 44px;
+  --button-padding-y: var(--rhc-space-3);
+  --button-padding-x: var(--rhc-space-6);
+  --button-radius: var(--rhc-radius-none);
+  --button-primary-bg: var(--rhc-blue-800);
+  --button-primary-color: var(--rhc-white);
+  --button-primary-bg-hover: var(--rhc-blue-900);
+  --button-secondary-bg: var(--rhc-white);
+  --button-secondary-color: var(--rhc-blue-800);
+  --button-secondary-border: var(--rhc-blue-800);
+  --button-secondary-bg-hover: var(--rhc-blue-100);
+
+  --alert-border-width: 4px;
+  --alert-radius: var(--rhc-radius-none);
+
+  --badge-size: 20px;
+
+  --sidenav-active-border: 3px;
+
+  --card-shadow: var(--rhc-shadow-sm);
+  --card-shadow-hover: var(--rhc-shadow-md);
+
+  --page-header-height: 96px;
+
+  --nav-height: 44px;
+  --nav-active-border: 3px;
+
+  --footer-bg: var(--rhc-blue-800);
+  --footer-color: var(--rhc-white);
+}

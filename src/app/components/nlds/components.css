@@ -1,0 +1,457 @@
+/*
+ * NL Design System – Component Styles
+ * Matching: Rijkshuisstijl Community "Mijn Omgeving" template
+ * Mobile-first, fluid, WCAG AA
+ */
+
+/* ===== Global Focus ===== */
+*:focus-visible {
+  outline: var(--focus-outline-width) solid var(--color-focus-ring);
+  outline-offset: var(--focus-outline-offset);
+}
+
+/* ===== Heading ===== */
+.utrecht-heading-1,
+.utrecht-heading-2,
+.utrecht-heading-3 {
+  font-family: var(--rhc-font-sans);
+  color: var(--heading-color);
+  margin: 0;
+  letter-spacing: var(--rhc-tracking-tight);
+}
+.utrecht-heading-1 {
+  font-size: var(--heading-1-size);
+  font-weight: 700;
+  line-height: var(--rhc-leading-headline);
+}
+.utrecht-heading-2 {
+  font-size: var(--heading-2-size);
+  font-weight: 700;
+  line-height: var(--rhc-leading-tight);
+}
+.utrecht-heading-3 {
+  font-size: var(--heading-3-size);
+  font-weight: 600;
+  line-height: var(--rhc-leading-tight);
+}
+
+/* ===== Paragraph ===== */
+.utrecht-paragraph {
+  font-size: var(--rhc-text-base);
+  color: var(--color-text);
+  line-height: var(--rhc-leading-normal);
+  font-family: var(--rhc-font-sans);
+  margin: 0;
+  max-width: 65ch;
+}
+.utrecht-paragraph--small {
+  font-size: var(--rhc-text-sm);
+}
+.utrecht-paragraph--lead {
+  font-size: var(--rhc-text-lg);
+}
+
+/* ===== Button ===== */
+.utrecht-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--rhc-space-2);
+  font-family: var(--rhc-font-sans);
+  font-weight: 700;
+  font-size: var(--rhc-text-base);
+  line-height: var(--rhc-leading-normal);
+  padding: var(--button-padding-y) var(--button-padding-x);
+  border-radius: var(--button-radius);
+  border: 2px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  min-height: var(--button-min-height);
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+.utrecht-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.utrecht-button--primary-action {
+  background: var(--button-primary-bg);
+  color: var(--button-primary-color);
+  border-color: var(--button-primary-bg);
+}
+.utrecht-button--primary-action:hover:not(:disabled) {
+  background: var(--button-primary-bg-hover);
+  border-color: var(--button-primary-bg-hover);
+}
+.utrecht-button--secondary-action {
+  background: var(--button-secondary-bg);
+  color: var(--button-secondary-color);
+  border-color: var(--button-secondary-border);
+}
+.utrecht-button--secondary-action:hover:not(:disabled) {
+  background: var(--button-secondary-bg-hover);
+}
+.utrecht-button--subtle {
+  background: transparent;
+  color: var(--color-text-link);
+  border-color: transparent;
+}
+.utrecht-button--subtle:hover:not(:disabled) {
+  background: var(--color-surface-secondary);
+}
+.utrecht-button--icon {
+  padding: var(--rhc-space-2);
+  min-width: 44px;
+  min-height: 44px;
+}
+
+/* ===== Link ===== */
+.utrecht-link {
+  color: var(--color-text-link);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  font-family: var(--rhc-font-sans);
+  transition: color 0.15s ease;
+}
+.utrecht-link:hover {
+  color: var(--color-text-link-hover);
+}
+
+/* ===== Badge Counter ===== */
+.utrecht-badge-counter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--rhc-text-xs);
+  font-weight: 700;
+  font-family: var(--rhc-font-sans);
+  min-height: var(--badge-size);
+  min-width: var(--badge-size);
+  padding-inline: 6px;
+  border-radius: var(--rhc-radius-full);
+  line-height: 1;
+}
+.utrecht-badge-counter--error {
+  background: var(--rhc-red-700);
+  color: var(--rhc-white);
+}
+.utrecht-badge-counter--warning {
+  background: var(--rhc-orange-700);
+  color: var(--rhc-white);
+}
+.utrecht-badge-counter--info {
+  background: var(--rhc-blue-800);
+  color: var(--rhc-white);
+}
+.utrecht-badge-counter--success {
+  background: var(--rhc-green-700);
+  color: var(--rhc-white);
+}
+.utrecht-badge-counter--neutral {
+  background: var(--rhc-gray-500);
+  color: var(--rhc-white);
+}
+
+/* ===== Alert ===== */
+.utrecht-alert {
+  padding: var(--rhc-space-card);
+  border-left: var(--alert-border-width) solid transparent;
+  border-radius: var(--alert-radius);
+  font-family: var(--rhc-font-sans);
+  display: flex;
+  gap: var(--rhc-space-3);
+  box-shadow: var(--card-shadow);
+  transition: box-shadow 0.15s ease;
+}
+.utrecht-alert:hover {
+  box-shadow: var(--card-shadow-hover);
+}
+.utrecht-alert--info {
+  border-left-color: var(--color-feedback-info-border);
+  background: var(--color-feedback-info-bg);
+}
+.utrecht-alert--warning {
+  border-left-color: var(--color-feedback-warning-border);
+  background: var(--color-feedback-warning-bg);
+}
+.utrecht-alert--error {
+  border-left-color: var(--color-feedback-error-border);
+  background: var(--color-feedback-error-bg);
+}
+.utrecht-alert--ok {
+  border-left-color: var(--color-feedback-success-border);
+  background: var(--color-feedback-success-bg);
+}
+.utrecht-alert__icon {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.utrecht-alert__message {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ===== Separator ===== */
+.utrecht-separator {
+  border: none;
+  border-top: 1px solid var(--color-border);
+  margin: 0;
+}
+
+/* ===== Breadcrumb ===== */
+.utrecht-breadcrumb-nav {
+  font-size: var(--rhc-text-sm);
+  font-family: var(--rhc-font-sans);
+}
+.utrecht-breadcrumb-nav__list {
+  display: flex;
+  align-items: center;
+  gap: var(--rhc-space-2);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.utrecht-breadcrumb-nav__item {
+  display: flex;
+  align-items: center;
+  gap: var(--rhc-space-2);
+}
+.utrecht-breadcrumb-nav__separator {
+  color: var(--color-text-secondary);
+}
+.utrecht-breadcrumb-nav__link {
+  color: var(--color-text-link);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.utrecht-breadcrumb-nav__link:hover {
+  color: var(--color-text-link-hover);
+}
+.utrecht-breadcrumb-nav__link--current {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+/* ===== Page Header ===== */
+.utrecht-page-header {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  min-height: var(--page-header-height);
+}
+
+/* ===== Horizontal Navigation ===== */
+.rhc-nav-bar {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  font-family: var(--rhc-font-sans);
+}
+.rhc-nav-bar__list {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.rhc-nav-bar__item {
+  flex-shrink: 0;
+}
+.rhc-nav-bar__link {
+  display: flex;
+  align-items: center;
+  gap: var(--rhc-space-2);
+  padding: var(--rhc-space-3) var(--rhc-space-4);
+  min-height: var(--nav-height);
+  font-size: var(--rhc-text-sm);
+  color: var(--color-text);
+  text-decoration: none;
+  border-bottom: var(--nav-active-border) solid transparent;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease;
+  cursor: pointer;
+  white-space: nowrap;
+  background: none;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+  font-family: var(--rhc-font-sans);
+}
+.rhc-nav-bar__link:hover {
+  background: var(--color-surface-secondary);
+  border-bottom-color: var(--rhc-gray-400);
+}
+.rhc-nav-bar__link--active {
+  color: var(--color-text-brand);
+  border-bottom-color: var(--color-text-brand);
+  font-weight: 700;
+}
+
+/* ===== Sidenav ===== */
+.utrecht-sidenav {
+  background: var(--color-surface);
+  font-family: var(--rhc-font-sans);
+}
+.utrecht-sidenav__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.utrecht-sidenav__link {
+  display: flex;
+  align-items: center;
+  gap: var(--rhc-space-3);
+  padding: var(--rhc-space-3) var(--rhc-space-4);
+  color: var(--color-text);
+  text-decoration: none;
+  border-left: var(--sidenav-active-border) solid transparent;
+  font-size: var(--rhc-text-sm);
+  min-height: 44px;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease;
+  cursor: pointer;
+}
+.utrecht-sidenav__link:hover {
+  background: var(--color-surface-secondary);
+  border-left-color: var(--color-border);
+}
+.utrecht-sidenav__link--current {
+  background: var(--color-surface-tinted);
+  border-left-color: var(--color-text-brand);
+  color: var(--color-text-brand);
+  font-weight: 700;
+}
+
+/* ===== Textbox ===== */
+.utrecht-textbox {
+  display: block;
+  width: 100%;
+  font-family: var(--rhc-font-sans);
+  font-size: 16px;
+  line-height: var(--rhc-leading-normal);
+  padding: var(--rhc-space-3);
+  border: 1px solid var(--rhc-gray-500);
+  border-radius: var(--rhc-radius-none);
+  background: var(--color-surface);
+  color: var(--color-text);
+  min-height: 44px;
+}
+.utrecht-textbox:focus {
+  border-color: var(--color-border-focus);
+  outline: var(--focus-outline-width) solid var(--color-focus-ring);
+  outline-offset: 0;
+}
+.utrecht-textbox::placeholder {
+  color: var(--color-text-secondary);
+}
+
+/* ===== Textarea ===== */
+.utrecht-textarea {
+  display: block;
+  width: 100%;
+  font-family: var(--rhc-font-sans);
+  font-size: 16px;
+  line-height: var(--rhc-leading-normal);
+  padding: var(--rhc-space-3);
+  border: 1px solid var(--rhc-gray-500);
+  border-radius: var(--rhc-radius-none);
+  background: var(--color-surface);
+  color: var(--color-text);
+  resize: vertical;
+}
+.utrecht-textarea:focus {
+  border-color: var(--color-border-focus);
+  outline: var(--focus-outline-width) solid var(--color-focus-ring);
+  outline-offset: 0;
+}
+.utrecht-textarea::placeholder {
+  color: var(--color-text-secondary);
+}
+
+/* ===== Page ===== */
+.utrecht-page {
+  font-family: var(--rhc-font-sans);
+}
+
+/* ===== Rijkslint ===== */
+.rhc-rijkslint {
+  display: flex;
+  height: 4px;
+  width: 100%;
+  flex-shrink: 0;
+}
+.rhc-rijkslint__stripe {
+  flex: 1;
+}
+
+/* ===== Footer ===== */
+.rhc-footer {
+  background: var(--footer-bg);
+  color: var(--footer-color);
+  font-family: var(--rhc-font-sans);
+  padding: var(--rhc-space-8) var(--rhc-space-4);
+}
+.rhc-footer a {
+  color: var(--rhc-white);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.rhc-footer a:hover {
+  color: var(--rhc-blue-200);
+}
+
+/* ===== Typing Indicator ===== */
+.rhc-typing-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: var(--rhc-space-3) var(--rhc-space-4);
+}
+.rhc-typing-indicator__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--rhc-radius-full);
+  background: var(--color-text-secondary);
+  animation: rhc-typing-bounce 1.4s ease-in-out infinite;
+}
+.rhc-typing-indicator__dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.rhc-typing-indicator__dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+@keyframes rhc-typing-bounce {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  30% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rhc-typing-indicator__dot {
+    animation: none;
+    opacity: 0.6;
+  }
+}
+
+/* ===== Side Nav ===== */
+.rhc-side-nav__link {
+  transition: color 0.15s ease;
+}
+.rhc-side-nav__link:hover {
+  text-decoration: underline !important;
+  text-underline-offset: 2px;
+}
+.rhc-side-nav__link:focus-visible {
+  outline: var(--focus-outline-width) solid var(--color-focus-ring);
+  outline-offset: var(--focus-outline-offset);
+}
